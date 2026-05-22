@@ -1,56 +1,34 @@
-# Welcome to your Expo app 👋
+# ChatPatar 🌶️ 
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**ChatPatar** is a feature-rich React Native application built with **Expo Router** (Expo 55). It is designed as a masterclass in modern React Navigation patterns, state management, and UI theming.
 
-## Get started
+## Features
+- **Global Drawer & Tabs**: Seamlessly combines a Root Drawer Navigator with a nested Bottom Tabs Navigator to provide a ubiquitous "Burger Menu" on every screen.
+- **Dark Mode Engine**: A fully custom `ThemeContext` powered by `AsyncStorage` that dynamically toggles the entire app's color palette without requiring a reload.
+- **Complex Nesting & Tab Hiding**: Uses advanced programmatic API approaches (`navigation.getParent()`) to dynamically hide the bottom tab bar when you enter deep screens (like Restaurant Details or the Cart).
+- **Cart & Orders Management**: Built a global `CartContext` to hold item structures, updating Tab Badges in real time and feeding into the Pending Orders list.
+- **Mock Auth Flow**: Implements an `AuthContext` to conditionally redirect unauthenticated users to a beautiful Login and Onboarding stack.
 
-1. Install dependencies
 
-   ```bash
-   npm install
-   ```
+## Key Patterns Demonstrated
 
-2. Start the app
+1. **Conditional Auth Routing**: Managed via `useSegments()` in the root layout to seamlessly transition users between the authenticated App Drawer and the unauthenticated Login/Onboarding Stack.
+2. **Global Burger Menu**: By placing the `<Drawer>` navigator as the parent of the `<Tabs>` navigator, the drawer can be opened from any Tab via a custom `headerLeft` component.
+3. **Dynamic Tab Bar Visibility**: React Navigation specifically recommends placing screens *outside* of tab navigators if they shouldn't display the tab bar. However, to demonstrate advanced programmatic control, this app *nests* the Restaurant and Cart screens deep inside the Home Tab Stack, but dynamically uses `useFocusEffect` and `navigation.getParent()?.setOptions({ tabBarStyle: { display: 'none' } })` to hide the tabs.
+4. **Parameter Passing & Routing**: Heavily utilizes Expo Router's `router.push`, `router.replace`, and `router.dismissAll` while securely passing item details as URL parameters.
+5. **Deep Linking**: The app is configured with the `chatpatar://` scheme. An explicit root redirect automatically shuttles incoming `chatpatar://restaurant/[id]` links into the deeply nested `/(app)/(tabs)/home/restaurant/[id]` structure.
 
-   ```bash
-   npx expo start
-   ```
+## Running the App Locally
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Ensure you have Node and `pnpm` installed.
 
 ```bash
-npm run reset-project
+# 1. Install dependencies
+pnpm install
+
+# 2. Start the Expo Server
+pnpm start
+
+# 3. Press 'a' to open on Android emulator, 'i' for iOS simulator, or scan the QR code with the Expo Go app.
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
